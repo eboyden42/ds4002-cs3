@@ -12,7 +12,11 @@ Main training pipeline executed on [looseleaf](https://looseleafcloud.org/) note
 | 4 | **Candidate Fitting & Model Selection** | Runs 10 trials over three loss functions with various hyperparameters (`3` Triplet Margin, `4` ArcFace, `3` SupCon) and marks one winner per loss function based on validation data performance. | [`output/artifacts/trial_results.csv`](../../../output/artifacts/trial_results.csv) and `output/models/metric_learning/<trial_id>/best.pt` (not committed for size reasons) |
 | 5 | **Export Selected Embeddings & Manifest** | Exports validation/test embeddings for the 3 selected checkpoints, and builds metadata for clean handoff to the [scripts/eval](../../eval/README.md) stage. | `triplet_margin_selected.npz`, `arcface_selected.npz`, `supcon_selected.npz`, all located in [output/artifacts/embeddings](../../../output/artifacts/embeddings/) and [`handoff_manifest.json`](../../../output/artifacts/handoff_manifest.json) in [output/artifacts](../../../output/artifacts/) |
 
-## Running`n`nRun the notebooks from a clone of this repository (the setup notebook clones it to `DS4002_Project3/`). Each notebook finds the repository root by walking up from its working directory until it sees `scripts/training/face_name_metric_learning`, and puts `scripts/training` on `sys.path`. All paths are relative to the repository root.`n`n## Required Inputs
+## Running
+
+Run the notebooks from inside a clone of this repository (the setup notebook does not clone it again; it only clones pytorch-insightface into a scratch folder next to the repo, and puts the weights in this clone's `output/models/pretrained/`). Put `model-r100-ii.zip` in the notebook's working directory, or run `%env ZIP=/path/to/model-r100-ii.zip` first. Each notebook finds the repository root by walking up from its working directory until it sees `scripts/training/face_name_metric_learning`, and puts `scripts/training` on `sys.path`. All paths are relative to the repository root.
+
+## Required Inputs
 
 * `data/processed/manifest.csv` and `data/processed/faces.h5` (100 classes: 45,078 train / 9,660 validation / 9,660 test) produced by [preprocess](../../preprocess/README.md).
 * `model-r100-ii.zip` (InsightFace MS1MV2 R100 archive) for Step 1.
