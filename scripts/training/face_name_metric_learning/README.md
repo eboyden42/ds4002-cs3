@@ -28,7 +28,7 @@ Python utilities for training, packaging, auditing, and evaluation for IResNet-1
 These utilities help produce a clean source of artifacts used for final evaluation (now located in the [output](../../../output/README.md) directory) including metadata (handoff_manifest.json), training and validation results for each fine tuned model (trial_results.csv), and the validation and test embeddings needed to compute final simularity lift and statistical significance tests. Utilities for evaluation can be found in [face_name_metrics](../face_name_metrics/README.md).
 
 ```text
-artifacts/
+output/artifacts/
 ├── handoff_manifest.json
 ├── trial_results.csv
 └── embeddings/

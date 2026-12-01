@@ -138,6 +138,11 @@ DS4002_Project3/
     │       ├── triplet_margin_selected.npz
     │       ├── arcface_selected.npz
     │       └── supcon_selected.npz
+    ├── models/ (weights and checkpoints excluded from git)
+    │   ├── pretrained/
+    │   │   └── iresnet100.pth
+    │   └── metric_learning/
+    │       └── <trial_id>/best.pt
     └── eda/
         ├── README.md
         ├── 01_images_per_name.png
@@ -156,7 +161,7 @@ For additional details about each component, see the corresponding documentation
   - [`notebooks/README.md`](scripts/training/notebooks/README.md): Training notebook execution order and required inputs.
 - [`scripts/eval/README.md`](scripts/eval/README.md): Final evaluation procedure.
 - [`output/README.md`](output/README.md): Generated results and artifacts.
-  - [`artifacts/README.md`](output/artifacts/README.md): Training outputs and embedding files.
+  - [`output/artifacts/README.md`](output/artifacts/README.md): Training outputs and embedding files.
   - [`eda/README.md`](output/eda/README.md): Exploratory data analysis outputs.
 
 ## Reproducing Results
@@ -187,12 +192,19 @@ The preprocessing environment uses Python 3.11. Model training was performed sep
 
 ### 3. Explore and Preprocess the Data
 
-Use the exploratory data analysis script, [`explore_data.py`](/scripts/preprocess/explore_data.py) to produce initial EDA on the raw dataset.
+Use the exploratory data analysis script, [`explore_data.py`](scripts/preprocess/explore_data.py) to produce initial EDA on the raw dataset:
+
+```bash
+python scripts/preprocess/explore_data.py
+```
 
 This generates the exploratory figures and summary statistics in `output/eda/`.
 
-Next, run the preprocessing pipeline found in [`preprocess.py`](/scripts/preprocess/preprocess.py):
+Next, run the preprocessing pipeline found in [`preprocess.py`](scripts/preprocess/preprocess.py):
 
+```bash
+python scripts/preprocess/preprocess.py
+```
 The pipeline detects faces, estimates age, aligns and crops images, removes duplicates, filters classes, and creates stratified training, validation, and test splits. It produces the data:
 
 - `data/processed/faces.h5` (not committed)
@@ -212,13 +224,22 @@ Use the training notebooks in `scripts/training/notebooks/` on [LooseLeaf](https
 4. `02_train_metric_models.ipynb` – Run the 10-trial training process across Triplet Margin, ArcFace, and SupCon loss functions and select the best model for each.
 5. `03_export_selected_embeddings.ipynb` – Export the selected models' validation and test embeddings and generate the handoff manifest.
 
-The training process requires the preprocessed dataset, pretrained IResNet-100 weights, and a CUDA-enabled GPU environment.
+The training process requires the preprocessed dataset, pretrained IResNet-100 weights, and a CUDA-enabled GPU environment. The notebooks locate the repository root automatically, add `scripts/training` to `sys.path`, and write to:
+
+- `output/models/pretrained/iresnet100.pth` and `output/models/metric_learning/<trial_id>/best.pt` (not committed)
+- `output/artifacts/setup_environment.json`, `trial_results.csv`, `handoff_manifest.json`, and `embeddings/*.npz`
+
+Before or after any step, verify that the expected files and imports are in place:
+
+```bash
+python scripts/check_paths.py
+```
 
 See [`scripts/training/notebooks/README.md`](scripts/training/notebooks/README.md) for notebook-specific instructions and requirements.
 
 ### 5. Evaluate the Models
 
-Run [`scripts/eval/DS_4002_Project_3_Evaluation.ipynb`](/scripts/eval/DS_4002_Project_3_Evaluation.ipynb) in Google Colab. The evaluation notebook validates the training handoff artifacts, calculates triplet accuracy for the baseline and three fine-tuned models, and performs 2,000 paired bootstrap replicates.
+Run [`scripts/eval/DS_4002_Project_3_Evaluation.ipynb`](scripts/eval/DS_4002_Project_3_Evaluation.ipynb) in Google Colab (it clones this repository and reads the files in `output/artifacts/` and `data/processed/manifest.csv`). The evaluation notebook validates the training handoff artifacts, calculates triplet accuracy for the baseline and three fine-tuned models, and performs 2,000 paired bootstrap replicates.
 
 The evaluation produces `output/final_metrics.csv`, containing the final triplet accuracy, similarity lift over the baseline, and 95% confidence intervals for each model on the validation and test splits.
 

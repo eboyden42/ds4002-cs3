@@ -1,5 +1,5 @@
 """Stream the original archive without extracting or modifying images.
-Run: python scripts/explore_data.py --archive PATH --output OUTPUT_DIRECTORY
+Run: python scripts/preprocess/explore_data.py --archive PATH --output OUTPUT_DIRECTORY
 Requires numpy, Pillow, matplotlib.
 """
 import argparse

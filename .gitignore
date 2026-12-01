@@ -25,7 +25,6 @@ Thumbs.db
 !output/artifacts/embeddings/triplet_margin_selected.npz
 !output/artifacts/embeddings/arcface_selected.npz
 !output/artifacts/embeddings/supcon_selected.npz
-notebooks/04_audit_handoff.ipynb
 
 data/raw/*
 !data/raw/.gitkeep
@@ -36,3 +35,9 @@ output/eda/image_brightness.csv
 
 AGENTS.md
 docs/agents/
+
+# don't commit the model weights, keep the directories
+output/models/pretrained/*
+!output/models/pretrained/.gitkeep
+output/models/metric_learning/*
+!output/models/metric_learning/.gitkeep

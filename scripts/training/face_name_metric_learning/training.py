@@ -1,4 +1,4 @@
-﻿"""Reusable configuration, sampling, selection, and ledger behavior for training."""
+"""Reusable configuration, sampling, selection, and ledger behavior for training."""
 
 import csv
 import hashlib
@@ -335,6 +335,7 @@ def trial_checkpoint_path(repository_root, trial):
         raise ValueError("trial_id must be a non-empty single path component")
     return (
         Path(repository_root)
+        / "output"
         / "models"
         / "metric_learning"
         / trial_id

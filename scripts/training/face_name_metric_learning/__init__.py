@@ -1,4 +1,4 @@
-﻿﻿"""Public utilities for the face-name metric-learning handoff."""
+﻿"""Public utilities for the face-name metric-learning handoff."""
 
 from .handoff import (
     align_embeddings,
@@ -15,7 +15,7 @@ from .handoff import (
     write_handoff_manifest,
     write_embedding_package,
 )
-from ...face_name_metric_learning.training import (
+from .training import (
     DEFAULT_TRAINING_CONFIG,
     BestEpochSelector,
     CandidateConfiguration,
@@ -40,8 +40,8 @@ from ...face_name_metric_learning.training import (
     write_environment_record,
     write_trial_ledger,
 )
-from ...face_name_metric_learning.audit import audit_handoff_package
-from ...face_name_metric_learning.acceptance import evaluate_handoff_package, handoff_package_readiness
+from .audit import audit_handoff_package
+from .acceptance import evaluate_handoff_package, handoff_package_readiness
 
 __all__ = [
     "align_embeddings",

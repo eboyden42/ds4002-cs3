@@ -22,7 +22,7 @@ from .training import (
     triplet_indices,
     write_trial_ledger,
 )
-from scripts.face_name_metrics import blocked_triplet_accuracy
+from face_name_metrics import blocked_triplet_accuracy
 
 _IMAGES_CACHE = {}
 

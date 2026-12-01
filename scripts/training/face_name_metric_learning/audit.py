@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.face_name_metrics import blocked_triplet_accuracy, direct_triplet_accuracy
+from face_name_metrics import blocked_triplet_accuracy, direct_triplet_accuracy
 
 from .handoff import (
     MODEL_FILENAMES,

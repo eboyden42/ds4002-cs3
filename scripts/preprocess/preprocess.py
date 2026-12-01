@@ -9,7 +9,7 @@ Pipeline (each step is one function, run in order by main):
   6. split_dataset      stratified 70/15/15 train/validation/test split
 
 Outputs: data/processed/faces.h5 and data/processed/manifest.csv.
-Run from the repository root: python scripts/preprocess.py
+Run from the repository root: python scripts/preprocess/preprocess.py
 """
 import argparse, csv, hashlib, io, json, tarfile, time
 from collections import Counter, defaultdict
@@ -27,7 +27,7 @@ SPLITS = ('train', 'validation', 'test')
 EXPECTED_IMAGES = 80000
 EXPECTED_NAMES = 100
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ARCHIVE = ROOT / 'data/raw/Names100Dataset.tar.gz'
 DEFAULT_EXCLUSIONS = ROOT / 'data/exclusions.csv'
 DEFAULT_OUTPUT = ROOT / 'data/processed'

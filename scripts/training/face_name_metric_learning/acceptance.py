@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.face_name_metrics import (
+from face_name_metrics import (
     blocked_triplet_accuracy,
     direct_triplet_accuracy,
     paired_bootstrap_statistics,
