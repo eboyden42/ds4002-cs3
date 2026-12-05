@@ -70,6 +70,14 @@ def load_detector():
 def load_age_model(path):
     import onnxruntime as ort
     from insightface.model_zoo.attribute import Attribute
+    from insightface.utils.storage import ensure_available
+
+    if not path.is_file():
+        if path != DEFAULT_AGE_MODEL:
+            raise FileNotFoundError(f'Missing age model: {path}')
+        model_dir = Path(ensure_available('models', 'buffalo_l', root=str(Path.home() / '.insightface')))
+        path = model_dir / 'genderage.onnx'
+
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 1
     opts.inter_op_num_threads = 1
@@ -242,7 +250,7 @@ def main(argv=None):
     p.add_argument('--age-model', type=Path, default=DEFAULT_AGE_MODEL)
     p.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
     args = p.parse_args(argv)
-    for path in (args.archive, args.exclusions, args.age_model):
+    for path in (args.archive, args.exclusions):
         if not path.is_file():
             p.error(f'Missing file: {path}')
     if (args.output / 'faces.h5').exists() or (args.output / 'manifest.csv').exists():
