@@ -22,8 +22,8 @@
     "index_dtype": "int64",
     "unit_norm_tolerance": 1e-05
   },
-  "generated_at": "2026-11-19T16:42:17Z",
-  "git_commit": "aff4ed8493c1b104dc99e85adfcccee854359100",
+  "generated_at": "2026-12-06T15:52:45Z",
+  "git_commit": "7e152e652f8a1e24ba416e958cf314d02d6623ad",
   "metric_definitions": {
     "similarity_lift": "fine_tuned_triplet_accuracy - baseline_triplet_accuracy, expressed as a signed difference in percentage points",
     "triplet_accuracy": "correct_predictions / total_valid_comparisons, where cosine similarity is strictly greater for the positive than the negative and ties are incorrect"
@@ -67,6 +67,6 @@
     "h5py": "3.16.0",
     "python": "3.10.12",
     "pytorch": "2.8.0+cu128",
-    "pytorch_metric_learning": "2.8.1"
+    "pytorch_metric_learning": "2.9.0"
   }
 }

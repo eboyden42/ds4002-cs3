@@ -9,7 +9,7 @@ Contains raw and processed data used during implementation of analysis plan.
 | `processed/faces.h5` | Final dataset, 64,398 aligned faces | no |
 | `processed/manifest.csv` | One row per image: HDF5 index, filename, name, label, split, estimated age, detection score, source hash | yes |
 
-## `processed/faces.h5` (not in git) (cleaned data produced by [`preprocess`](../scripts/preprocess/README.md))
+## `processed/faces.h5` (not in git) (cleaned data produced by [`preprocess`](../scripts/preprocess/preprocess.py))
 
 | Dataset | Shape / type |
 |---|---|

@@ -2,6 +2,7 @@ albumentations
 h5py
 insightface
 matplotlib
+mxnet==1.9.1
 numpy<2
 onnxruntime
 opencv-python-headless
