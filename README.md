@@ -123,7 +123,7 @@ ds4002-cs3/
     └── models/                   (weights and checkpoints, not committed)
 ```
 
-Package documentation for the training utilities is in [`face_name_metric_learning/README.md`](scripts/training/face_name_metric_learning/README.md), and [`face_name_metrics/README.md`](scripts/training/face_name_metrics/README.md).
+Package documentation for the training utilities is in [`face_name_metric_learning/README.md`](scripts/training/face_name_metric_learning/README.md) and [`face_name_metrics/README.md`](scripts/training/face_name_metrics/README.md).
 
 ## Ethics and Data Use
 
